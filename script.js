@@ -16,7 +16,7 @@ contactForm.addEventListener("submit",function (event) {
     const message = document.getElementById("message").value.trim();
     const phone = document.getElementById("phone").value.trim();
 
-    // Clear previuos meesage styling
+    // Clear previuos message styling
     messageBox.className = "";
 
     // Check 1: Required fields must not be empty
@@ -38,6 +38,17 @@ contactForm.addEventListener("submit",function (event) {
         messageBox.textContent = "Your message must be at least 10 characters long.";
         messageBox.className = "msg-error";
         return;
+    }
+
+    // Check 4: Phone number validation
+    if (phone !== "") {
+        const phoneDigits = phone.replace(/-/g, "");
+    
+    if (!/^\d+$/.test(phone) || phoneDigits.length < 9) {
+        messageBox.textContent = "Please enter a valid phone number with at least 9 digits.";
+        messageBox.className = "msg-error";
+        return;
+    }
     }
 
     // Success: Show confirmation message and clear the form
